@@ -10,7 +10,7 @@ com formulário em etapas que grava o lead numa planilha Google via Apps Script.
 - `_apoio/gtm-zenith-moteis.json` — contêiner GTM para importar: Meta Pixel base + evento Lead.
 
 ## Configuração no `index.html`
-- `LEADS_ENDPOINT`: URL `/exec` da implantação do Apps Script.
+- `LEADS_ENDPOINT`: URL `/exec` da implantação do Apps Script (já configurada).
 - GTM: `GTM-WFQ8DDDL`, no `<head>` do `index.html` e do `obrigado/index.html`.
 
 ## Fluxo do lead

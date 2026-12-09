@@ -10,7 +10,7 @@ var f=d.getElementsByTagName('script')[0],j=d.createElement('script');j.async=tr
 })(window,document,'');
 </script>
 <title>Zenith Motéis LP</title>
-<meta name="claude:search" content="Landing page em português para donos de motel, de uma assessoria de tráfego pago. Fundo escuro com grade de suítes que vão de Livre a Ocupada, seções de dor, oportunidades, plataforma com IA, e um formulário em etapas num pop-up que pede um diagnóstico gratuito. Também chamada de página de captura ou LP de geração de leads.">
+<meta name="claude:search" content="Landing page em português para donos de motel, de uma assessoria de tráfego pago. Fundo escuro com grade de suítes que vão de Livre a Ocupada, seções de dor, oportunidades, plataforma com IA, e um formulário em etapas num pop-up que pede um diagnóstico gratuito e leva a uma página de obrigado. Também chamada de página de captura ou LP de geração de leads.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -154,11 +154,6 @@ input,select{width:100%;height:54px;padding:0 14px;border:1px solid #3a3644;bord
 .err{min-height:22px;color:#ff8f92;font-size:14px;margin:2px 0 8px}
 .step .btn{width:100%;margin-top:4px}
 .legal{font-size:13px;color:var(--mut);text-align:center;margin-top:12px}
-.thanks{text-align:center;padding:16px 4px}
-.thanks .ok{width:72px;height:72px;border-radius:50%;margin:8px auto 20px;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);font-size:36px;font-weight:800}
-.thanks p{color:#d6d2de;margin:12px 0 20px}
-.thanks ul{text-align:left;list-style:none;padding:16px;margin:0;background:#1c1a24;border-radius:16px;display:grid;gap:10px;font-size:15px}
-.thanks li::before{content:"✓ ";color:var(--ok);font-weight:800}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -340,16 +335,6 @@ input,select{width:100%;height:54px;padding:0 14px;border:1px solid #3a3644;bord
       <p class="legal">Seus dados são usados só para este atendimento.</p>
     </div>
 
-    <div class="step thanks" data-s="6">
-      <div class="ok" aria-hidden="true">✓</div>
-      <h3 id="tTitle">Pronto! Recebemos seus dados.</h3>
-      <p>Um especialista da Zenith vai te chamar no WhatsApp em breve para combinar o seu diagnóstico.</p>
-      <ul>
-        <li>Quantas pessoas procuram motel na sua cidade</li>
-        <li>Como o seu motel aparece no Google e no Instagram</li>
-        <li>O que os concorrentes da região estão fazendo</li>
-      </ul>
-    </div>
   </form>
 </div>
 
@@ -411,12 +396,11 @@ function go(n){
   cur = n;
   steps.forEach(s=>s.classList.toggle("on", +s.dataset.s===n));
   $("#prog i").style.width = Math.min(n,5)/5*100 + "%";
-  $("#prog").style.visibility = n===6 ? "hidden" : "visible";
-  $("#back").style.visibility = n>1 && n<6 ? "visible" : "hidden";
+  $("#back").style.visibility = n>1 ? "visible" : "hidden";
   const f = steps[n-1].querySelector(".opt.sel, .opt, input");
   if (f && n>2) setTimeout(()=>f.focus(), 60);
 }
-function open(){ ov.classList.add("open"); document.body.style.overflow="hidden"; if (cur===6) return; go(cur); }
+function open(){ ov.classList.add("open"); document.body.style.overflow="hidden"; go(cur); }
 function close(){ ov.classList.remove("open"); document.body.style.overflow=""; }
 document.querySelectorAll(".js-open").forEach(b=>b.addEventListener("click",open));
 $("#x").addEventListener("click",close);
@@ -474,13 +458,16 @@ $("#form").addEventListener("submit",e=>{
   const payload = Object.assign({}, data, {criativo: code ? code[0]+" · "+CRIATIVOS[code[0]] : "", pagina: location.pathname}, tracking);
   const eventId = "lead_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
 
-  // Pixel/GTM: o Lead dispara aqui, no envio (não ao recarregar o obrigado)
-  window.dataLayer.push({event:"lead_diagnostico", event_id:eventId, lead_funcao:data.funcao, lead_ja_anunciou:data.ja_anunciou,
-    user_data:{phone_number:"+55"+tel, address:{first_name:nome, city:data.cidade, region:data.uf}}});
+  // Planilha: sendBeacon continua mesmo com a troca de página
   if (LEADS_ENDPOINT && navigator.sendBeacon) navigator.sendBeacon(LEADS_ENDPOINT, JSON.stringify(payload));
 
-  $("#tTitle").textContent = `Pronto, ${nome.split(" ")[0]}! Recebemos seus dados.`;
-  go(6);
+  // Pixel/GTM: o Lead dispara na página de obrigado, só uma vez por envio
+  // (o obrigado lê este registro, dispara o evento e apaga; recarregar ou abrir direto não conta lead)
+  try { sessionStorage.setItem("znt_lead_pendente", JSON.stringify({event_id:eventId, nome:nome, tel:tel,
+    funcao:data.funcao, ja_anunciou:data.ja_anunciou, cidade:data.cidade, uf:data.uf, criativo:payload.criativo})); } catch (err) {}
+
+  const btn = $("#form button[type=submit]"); btn.disabled = true; btn.textContent = "Enviando...";
+  location.href = "obrigado/";
 });
 }
 </script>

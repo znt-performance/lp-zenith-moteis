@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Google Tag Manager: mesmo ID da página principal (GTM-XXXXXXX). Vazio = não carrega. */
+(function(w,d,i){if(!i)return;w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+var f=d.getElementsByTagName('script')[0],j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);
+})(window,document,'');
+</script>
+<script>
+/* Lead do Pixel: só dispara se veio do envio do formulário (uma vez). Roda antes do GTM processar a fila. */
+(function(){
+  var raw=null; try{raw=sessionStorage.getItem("znt_lead_pendente");sessionStorage.removeItem("znt_lead_pendente");}catch(e){}
+  if(!raw) return;
+  try{
+    var l=JSON.parse(raw); window.__zntLead=l;
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({event:"lead_diagnostico",event_id:l.event_id,lead_funcao:l.funcao,lead_ja_anunciou:l.ja_anunciou,lead_criativo:l.criativo,
+      user_data:{phone_number:"+55"+l.tel,address:{first_name:l.nome,city:l.cidade,region:l.uf}}});
+  }catch(e){}
+})();
+</script>
+<title>Obrigado · Zenith Motéis</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Página de agradecimento depois do formulário de diagnóstico gratuito para donos de motel. Fundo escuro, confirmação com check verde e lista do que será analisado no diagnóstico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0c11;--card:#18161f;--line:#2a2733;--ink:#f4f2f7;--mut:#a7a2b3;--hot:#ff5a5f;--hot2:#ff7a7e;--ok:#3ddc97}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100svh}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.logo{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--hot);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:6px 6px 9px;border-top:3px solid var(--bg);border-bottom:3px solid var(--bg)}
+.seal{font-size:12px;font-weight:700;padding:7px 11px;border-radius:999px;border:1px solid var(--hot);color:var(--hot2);white-space:nowrap}
+main{flex:1;display:grid;place-items:center;padding:clamp(32px,6vw,72px) max(5vw,16px)}
+.box{width:100%;max-width:560px;text-align:center}
+.ok{width:84px;height:84px;border-radius:50%;margin:0 auto 24px;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 18%,transparent);border:2px solid color-mix(in srgb,var(--ok) 50%,transparent)}
+.ok svg{width:40px;height:40px}
+h1{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.08;font-size:clamp(30px,6vw,44px);margin:0;text-wrap:balance}
+.lead{color:#d6d2de;font-size:18px;margin:16px auto 28px;max-width:30em}
+.card{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 20px 22px}
+.card b{display:block;font-size:15px;margin-bottom:12px}
+.card ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.card li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-size:16px}
+.card li::before{content:"✓";color:var(--ok);font-weight:800}
+.tip{margin-top:22px;font-size:15px;color:var(--mut)}
+footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13px;color:var(--mut);text-align:center}
+@media(prefers-reduced-motion:no-preference){.ok{animation:in .5s ease-out both}@keyframes in{from{transform:scale(.6);opacity:0}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../"><i aria-hidden="true"></i>ZENITH</a>
+  <span class="seal">Para donos de motel</span>
+</header>
+
+<main>
+  <div class="box">
+    <div class="ok" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M9 21l7 7 15-16" fill="none" stroke="#3ddc97" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h1 id="title">Pronto! Recebemos seus dados.</h1>
+    <p class="lead">Um especialista da Zenith vai te chamar no WhatsApp em breve para combinar o seu diagnóstico gratuito.</p>
+    <div class="card">
+      <b>O que vamos analisar no seu motel</b>
+      <ul>
+        <li>Quantas pessoas procuram motel na sua cidade</li>
+        <li>Como o seu motel aparece no Google e no Instagram</li>
+        <li>O que os concorrentes da região estão fazendo</li>
+      </ul>
+    </div>
+    <p class="tip">Fique de olho no seu WhatsApp. Atendimento discreto, sem compromisso.</p>
+  </div>
+</main>
+
+<footer>© 2026 Zenith · Assessoria especializada em motéis</footer>
+
+<script>
+{
+  const l = window.__zntLead;
+  if (l && l.nome) document.getElementById("title").textContent = "Pronto, " + String(l.nome).split(" ")[0] + "! Recebemos seus dados.";
+}
+</script>
+</body>
+</html>

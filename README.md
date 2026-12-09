@@ -11,7 +11,7 @@ com formulário em etapas que grava o lead numa planilha Google via Apps Script.
 
 ## Configuração no `index.html`
 - `LEADS_ENDPOINT`: URL `/exec` da implantação do Apps Script.
-- ID do GTM: no script do `<head>` do `index.html` **e** do `obrigado/index.html`, troque `''` por `'GTM-XXXXXXX'`.
+- GTM: `GTM-WFQ8DDDL`, no `<head>` do `index.html` e do `obrigado/index.html`.
 
 ## Fluxo do lead
 1. Botão → pop-up (função, já anunciou, cidade/UF, Instagram, nome + WhatsApp).

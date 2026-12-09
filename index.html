@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Google Tag Manager: cole o ID do contêiner da Zenith (GTM-XXXXXXX). Vazio = não carrega. */
+(function(w,d,i){if(!i)return;w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+var f=d.getElementsByTagName('script')[0],j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);
+})(window,document,'');
+</script>
+<title>Zenith Motéis LP</title>
+<meta name="claude:search" content="Landing page em português para donos de motel, de uma assessoria de tráfego pago. Fundo escuro com grade de suítes que vão de Livre a Ocupada, seções de dor, oportunidades, plataforma com IA, e um formulário em etapas num pop-up que pede um diagnóstico gratuito. Também chamada de página de captura ou LP de geração de leads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE ocasião: página de venda sóbria para dono de motel, direta e discreta
+   IDEA o painel de ocupação do motel (grade de suítes Livre/Ocupada), igual aos criativos
+   PICTURE grade de 12 suítes enchendo ao longo da semana, com o dia correndo de segunda a domingo
+   COLOUR noite #0d0c11, cartões #17151d, coral #ff5a5f para Ocupada e botões, verde #3ddc97 para crescimento
+   TYPE Archivo largo 800 nos títulos + Inter no texto
+   LAYOUT celular primeiro: título, grade, botão; no desktop título à esquerda largo e grade ocupando a direita */
+:root{color-scheme:dark;--bg:#0d0c11;--bg2:#121017;--card:#18161f;--line:#2a2733;--ink:#f4f2f7;--mut:#a7a2b3;--hot:#ff5a5f;--hot2:#ff7a7e;--ok:#3ddc97}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6.2vw,54px)}
+h2{font-size:clamp(28px,4.4vw,42px)}
+h3{font-size:19px;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+/* topo */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+.logo{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--hot);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:6px 6px 9px;border-top:3px solid var(--bg);border-bottom:3px solid var(--bg)}
+.seal{font-size:12px;font-weight:700;padding:7px 11px;border-radius:999px;border:1px solid var(--hot);color:var(--hot2);white-space:nowrap}
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border:0;border-radius:14px;background:var(--hot);color:#fff;font:700 17px Inter,sans-serif;cursor:pointer;transition:transform .15s,background .15s;text-align:center}
+.btn:hover{background:var(--hot2);transform:translateY(-1px)}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,select:focus-visible,.link:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.trust{margin-top:12px;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 14px}
+.trust span::before{content:"✓ ";color:var(--ok);font-weight:700}
+/* hero */
+.hero{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.kick{font-size:14px;font-weight:700;color:var(--hot2);margin-bottom:14px}
+.sub{font-size:clamp(17px,2vw,19px);color:#d6d2de;margin:18px 0 26px;max-width:34em}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;margin-bottom:14px}
+.ph b{font-size:15px}
+.ph .day{font-size:14px;color:var(--mut);white-space:nowrap}
+.suites{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.st{border-radius:12px;padding:10px 10px 9px;border:1px solid var(--line);background:#121018;transition:background .5s,border-color .5s}
+.st small{display:block;font-size:12px;color:var(--mut)}
+.st b{display:block;font-size:13px;margin-top:2px;color:var(--mut);transition:color .5s}
+.st.on{background:color-mix(in srgb,var(--hot) 22%,#121018);border-color:color-mix(in srgb,var(--hot) 60%,transparent)}
+.st.on b{color:#ffd9da}
+.meter{margin-top:14px;display:flex;align-items:center;gap:12px;font-size:14px}
+.meter .bar{flex:1;height:10px;border-radius:99px;background:#26232e;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--hot),#ffb36b);transition:width .6s}
+.meter b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.week span{font-size:12px;text-align:center;padding:6px 0;border-radius:8px;color:var(--mut);background:#121018;border:1px solid var(--line)}
+.week span.cur{color:#fff;border-color:var(--hot);background:color-mix(in srgb,var(--hot) 18%,#121018)}
+/* dor */
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.two{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pains{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.pains li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
+.pains li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:6px;border:2px solid var(--hot)}
+.close{margin-top:24px;font-size:19px;font-weight:600;line-height:1.4}
+.close em{font-style:normal;color:var(--hot2)}
+.occ{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:220px;margin-top:8px}
+.occ div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:8px;text-align:center}
+.occ i{display:block;border-radius:8px 8px 4px 4px;background:#2b2834}
+.occ .full i{background:var(--hot)}
+.occ b{font-size:13px;font-weight:600;color:var(--mut)}
+.occ .full b{color:#fff}
+.occ small{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+/* oportunidades */
+.head{max-width:760px;margin-bottom:32px}
+.head p{margin-top:14px;font-size:18px;color:var(--mut)}
+.ops{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.op{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.op svg{width:44px;height:44px;margin-bottom:16px}
+.op p{color:var(--mut);margin-top:8px}
+/* plataforma */
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok);margin-bottom:14px}
+.feat{list-style:none;padding:0;margin:22px 0;display:grid;gap:14px}
+.feat li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+.feat li i{width:36px;height:36px;border-radius:10px;background:#211f2a;display:grid;place-items:center;color:var(--ok);font-style:normal;font-weight:800}
+.feat b{display:block}
+.feat span{color:var(--mut);font-size:15px}
+.phone{width:min(100%,340px);margin:0 auto;background:#07060a;border:10px solid #23202b;border-radius:42px;padding:16px 14px 18px;box-shadow:0 30px 60px -30px #000}
+.phone .sb{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);padding:0 6px 12px}
+.ntf{background:#1c1a24;border-radius:16px;padding:12px 14px;margin-bottom:10px;border:1px solid var(--line)}
+.ntf.new{border-color:color-mix(in srgb,var(--ok) 55%,transparent);animation:pop 3.2s ease-in-out infinite}
+.ntf .t{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.ntf b{display:block;font-size:14px;margin-top:3px}
+.ntf span{font-size:13px;color:#cfcad8}
+.sum{background:#15131b;border-radius:16px;padding:14px;border:1px solid var(--line)}
+.sum h4{margin:0 0 10px;font-size:14px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kp div{background:#1f1c27;border-radius:12px;padding:9px 8px}
+.kp b{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-size:22px}
+.kp small{font-size:12px;color:var(--mut)}
+.note{font-size:12px;color:var(--mut);text-align:center;margin-top:12px}
+@keyframes pop{0%,70%,100%{transform:none}78%{transform:translateY(-3px)}}
+/* final */
+.final{text-align:center}
+.final p{max-width:36em;margin:16px auto 28px;color:#d6d2de;font-size:18px}
+.final .trust{justify-content:center}
+footer{padding:28px max(5vw,16px) 110px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(min-width:700px){footer{padding-bottom:28px}}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.sticky.show{transform:none}
+.sticky .btn{width:100%}
+@media(min-width:700px){.sticky{display:none}}
+/* modal */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(5,4,8,.72);display:none;align-items:center;justify-content:center;padding:16px}
+.ov.open{display:flex}
+.md{position:relative;width:100%;max-width:460px;max-height:100%;overflow:auto;background:#15131b;border:1px solid var(--line);border-radius:24px;padding:22px 20px 24px}
+@media(max-width:600px){.ov{padding:0;align-items:stretch}.md{max-width:none;border-radius:0;border:0;padding:18px 16px 28px}}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.mh b{font-size:14px;color:var(--mut)}
+.x,.back{border:0;background:#211f2a;color:var(--ink);width:44px;height:44px;border-radius:12px;font-size:22px;cursor:pointer;flex:none}
+.back{font-size:18px;visibility:hidden}
+.prog{height:6px;background:#26232e;border-radius:9px;overflow:hidden;margin-bottom:24px}
+.prog i{display:block;height:100%;width:20%;background:var(--hot);transition:width .3s}
+.step{display:none}
+.step.on{display:block}
+.step h3{font-size:clamp(22px,4.5vw,26px);margin-bottom:8px}
+.step .hint{color:var(--mut);font-size:15px;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#1c1a24;color:var(--ink);font:600 16px Inter,sans-serif;text-align:left;cursor:pointer}
+.opt::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #5b5666}
+.opt.sel{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 14%,#1c1a24)}
+.opt.sel::before{border:6px solid var(--hot)}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+input,select{width:100%;height:54px;padding:0 14px;border:1px solid #3a3644;border-radius:12px;background:#0f0e14;color:var(--ink);font:16px Inter,sans-serif}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px}
+.field{margin-bottom:14px}
+.at{position:relative}
+.at span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-weight:600}
+.at input{padding-left:32px}
+.link{background:none;border:0;color:var(--hot2);font:600 15px Inter,sans-serif;padding:10px 0;cursor:pointer;text-decoration:underline}
+.err{min-height:22px;color:#ff8f92;font-size:14px;margin:2px 0 8px}
+.step .btn{width:100%;margin-top:4px}
+.legal{font-size:13px;color:var(--mut);text-align:center;margin-top:12px}
+.thanks{text-align:center;padding:16px 4px}
+.thanks .ok{width:72px;height:72px;border-radius:50%;margin:8px auto 20px;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);font-size:36px;font-weight:800}
+.thanks p{color:#d6d2de;margin:12px 0 20px}
+.thanks ul{text-align:left;list-style:none;padding:16px;margin:0;background:#1c1a24;border-radius:16px;display:grid;gap:10px;font-size:15px}
+.thanks li::before{content:"✓ ";color:var(--ok);font-weight:800}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="logo"><i aria-hidden="true"></i>ZENITH</div>
+  <span class="seal">Para donos de motel</span>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap hero">
+    <div>
+      <p class="kick">Assessoria especializada em motéis</p>
+      <h1>Seu motel pode ter movimento a semana inteira, não só no fim de semana.</h1>
+      <p class="sub">Os custos do motel não tiram folga. A gente mostra como trazer cliente todos os dias, inclusive nos que hoje ficam vazios.</p>
+      <button class="btn js-open" type="button">Quero meu diagnóstico gratuito</button>
+      <div class="trust"><span>Leva 1 minuto</span><span>Sem compromisso</span><span>Atendimento discreto</span></div>
+    </div>
+    <div class="panel" aria-label="Painel de ocupação das suítes ao longo da semana">
+      <div class="ph"><b>Ocupação das suítes</b><span class="day" id="dayLbl">Segunda · 15h</span></div>
+      <div class="suites" id="suites"></div>
+      <div class="meter"><span class="mut">Ocupação</span><div class="bar"><i id="occBar"></i></div><b id="occPct">0%</b></div>
+      <div class="week" id="week"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap two">
+    <div>
+      <h2>Você conhece essa cena?</h2>
+      <ul class="pains">
+        <li>Fim de semana lota, mas no meio da semana a conta não fecha.</li>
+        <li>Durante o dia, suíte limpa e arrumada esperando cliente.</li>
+        <li>O cliente procura motel pelo celular e acha o concorrente.</li>
+        <li>Você já impulsionou post ou pagou agência que não entendia nada de motel.</li>
+      </ul>
+      <p class="close">O problema não é o seu motel. É que o cliente <em>não te encontra</em> na hora em que está procurando.</p>
+    </div>
+    <div class="panel">
+      <div class="ph"><b>Uma semana típica</b><span class="day">ocupação média</span></div>
+      <div class="occ" id="occ"></div>
+      <p class="note">Ilustração do padrão mais comum em motéis.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>Onde está o movimento que você está perdendo</h2>
+      <p>Tem gente procurando motel na sua região todos os dias. Elas só precisam encontrar o seu.</p>
+    </div>
+    <div class="ops">
+      <article class="op">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="8" width="38" height="32" rx="7" fill="#26232e"/><rect x="3" y="8" width="38" height="9" rx="4" fill="#ff5a5f"/><g fill="#3ddc97"><rect x="9" y="22" width="6" height="6" rx="2"/><rect x="19" y="22" width="6" height="6" rx="2"/><rect x="29" y="22" width="6" height="6" rx="2"/><rect x="9" y="31" width="6" height="6" rx="2"/></g></svg>
+        <h3>Meio de semana</h3>
+        <p>De segunda a quinta também tem gente procurando motel. Hoje ela encontra outro lugar.</p>
+      </article>
+      <article class="op">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="13" fill="#ffb36b"/><g stroke="#ffb36b" stroke-width="3" stroke-linecap="round"><path d="M22 2v4M22 38v4M2 22h4M38 22h4M8 8l3 3M33 33l3 3M36 8l-3 3M11 33l-3 3"/></g></svg>
+        <h3>Período do dia</h3>
+        <p>Das 10h às 17h, cada suíte parada é faturamento que não volta mais.</p>
+      </article>
+      <article class="op">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3c-8 0-14 6-14 14 0 10 14 24 14 24s14-14 14-24c0-8-6-14-14-14z" fill="#ff5a5f"/><circle cx="22" cy="17" r="5.5" fill="#0d0c11"/></svg>
+        <h3>Pernoite e viajantes</h3>
+        <p>Quem está de passagem procura "motel perto de mim" no Google. Quem aparece primeiro, leva.</p>
+      </article>
+      <article class="op">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4a18 18 0 0 0-15.6 27L4 40l9.3-2.4A18 18 0 1 0 22 4z" fill="#3ddc97"/><path d="M14 22l5 5 11-11" stroke="#0d0c11" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Reservas pelo WhatsApp</h3>
+        <p>Cliente que reserva já chega decidido. Reserva é faturamento garantido.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap two">
+    <div>
+      <span class="tag">Com inteligência artificial</span>
+      <h2>Você acompanha cada cliente que chega, em tempo real.</h2>
+      <p class="sub" style="margin-bottom:0">Nossa plataforma acompanha o comercial do seu motel e te mostra, pelo celular, o que está entrando e o que está ficando para trás.</p>
+      <ul class="feat">
+        <li><i>!</i><div><b>Aviso na hora</b><span>A cada novo cliente interessado, você fica sabendo.</span></div></li>
+        <li><i>≡</i><div><b>Resumo diário</b><span>O movimento comercial do dia, em uma mensagem.</span></div></li>
+        <li><i>↗</i><div><b>Dias e horários que mais vendem</b><span>Saiba onde está o movimento e onde ainda tem espaço.</span></div></li>
+      </ul>
+      <p class="mut">Sem planilha e sem precisar entender de internet.</p>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="sb"><span>21:14</span><span>●●● 5G</span></div>
+        <div class="ntf new"><div class="t"><span>Novo cliente</span><span>agora</span></div><b>Pernoite · hoje às 22h</b><span>Chegou pelo Google · quer reservar suíte com hidro</span></div>
+        <div class="ntf"><div class="t"><span>Novo cliente</span><span>19:40</span></div><b>Período · amanhã à tarde</b><span>Chegou pelo Instagram · perguntou valores</span></div>
+        <div class="sum">
+          <h4>Resumo de hoje</h4>
+          <div class="kp"><div><b>18</b><small>contatos</small></div><div><b>7</b><small>reservas</small></div><div><b>20h</b><small>pico</small></div></div>
+        </div>
+      </div>
+      <p class="note">Tela ilustrativa da plataforma.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="wrap">
+    <h2>Descubra quanto movimento o seu motel está deixando passar.</h2>
+    <p>No diagnóstico gratuito, mostramos quantas pessoas procuram motel na sua cidade e onde o seu motel está perdendo cliente.</p>
+    <button class="btn js-open" type="button">Quero meu diagnóstico gratuito</button>
+    <div class="trust"><span>Leva 1 minuto</span><span>Sem compromisso</span><span>Atendimento discreto</span></div>
+  </div>
+</section>
+</main>
+
+<footer><span>© 2026 Zenith · Assessoria especializada em motéis</span><span>Seus dados são usados só para o atendimento.</span></footer>
+
+<div class="sticky" id="sticky"><button class="btn js-open" type="button">Quero meu diagnóstico gratuito</button></div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <form class="md" id="form" novalidate>
+    <div class="mh">
+      <button type="button" class="back" id="back" aria-label="Voltar">←</button>
+      <b id="mTitle">Diagnóstico gratuito do seu motel</b>
+      <button type="button" class="x" id="x" aria-label="Fechar">×</button>
+    </div>
+    <div class="prog" id="prog"><i></i></div>
+
+    <div class="step" data-s="1">
+      <h3>Qual é a sua função no motel?</h3>
+      <p class="hint">Toque em uma opção.</p>
+      <div class="opts" data-name="funcao">
+        <button type="button" class="opt">Proprietário(a)</button>
+        <button type="button" class="opt">Sócio(a)</button>
+        <button type="button" class="opt">Gerente com poder de decisão</button>
+        <button type="button" class="opt">Outro</button>
+      </div>
+    </div>
+
+    <div class="step" data-s="2">
+      <h3>Você já fez anúncios no Instagram ou no Google?</h3>
+      <p class="hint">Toque em uma opção.</p>
+      <div class="opts" data-name="ja_anunciou">
+        <button type="button" class="opt">Sim</button>
+        <button type="button" class="opt">Não</button>
+      </div>
+    </div>
+
+    <div class="step" data-s="3">
+      <h3>Em qual cidade fica o motel?</h3>
+      <p class="hint">Assim olhamos a procura por motel na sua região.</p>
+      <div class="row field">
+        <div><label for="f-cidade">Cidade</label><input id="f-cidade" autocomplete="address-level2" placeholder="Ex.: Ribeirão Preto"></div>
+        <div><label for="f-uf">UF</label><select id="f-uf"></select></div>
+      </div>
+      <div class="err" id="e3" role="alert"></div>
+      <button type="button" class="btn next">Continuar</button>
+    </div>
+
+    <div class="step" data-s="4">
+      <h3>Qual é o @ do Instagram do motel?</h3>
+      <p class="hint">Pode colar o link do perfil, a gente ajusta.</p>
+      <div class="field at"><span>@</span><input id="f-ig" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="nomedomotel" aria-label="Instagram do motel"></div>
+      <div class="err" id="e4" role="alert"></div>
+      <button type="button" class="btn next">Continuar</button>
+      <div style="text-align:center"><button type="button" class="link" id="noIg">O motel não tem Instagram</button></div>
+    </div>
+
+    <div class="step" data-s="5">
+      <h3>Para quem enviamos o diagnóstico?</h3>
+      <p class="hint">Um especialista vai te chamar no WhatsApp.</p>
+      <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" autocomplete="name" placeholder="Seu nome"></div>
+      <div class="field"><label for="f-tel">WhatsApp com DDD</label><input id="f-tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(17) 99999-9999"></div>
+      <div class="err" id="e5" role="alert"></div>
+      <button type="submit" class="btn">Quero meu diagnóstico gratuito</button>
+      <p class="legal">Seus dados são usados só para este atendimento.</p>
+    </div>
+
+    <div class="step thanks" data-s="6">
+      <div class="ok" aria-hidden="true">✓</div>
+      <h3 id="tTitle">Pronto! Recebemos seus dados.</h3>
+      <p>Um especialista da Zenith vai te chamar no WhatsApp em breve para combinar o seu diagnóstico.</p>
+      <ul>
+        <li>Quantas pessoas procuram motel na sua cidade</li>
+        <li>Como o seu motel aparece no Google e no Instagram</li>
+        <li>O que os concorrentes da região estão fazendo</li>
+      </ul>
+    </div>
+  </form>
+</div>
+
+<script>
+{
+// ===== Configuração =====
+const LEADS_ENDPOINT = ""; // URL /exec do Apps Script (mesma mecânica do Divine). Vazio no MVP: nada é enviado.
+const TRACK = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"];
+const CRIATIVOS = {m1:"Semana ociosa",m2:"Quiz",m3:"Viajantes",m4:"Período do dia",m5:"Reservas"};
+window.dataLayer = window.dataLayer || [];
+
+const $ = s => document.querySelector(s);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ===== UTMs da visita =====
+let tracking = {};
+try { tracking = JSON.parse(sessionStorage.getItem("znt_utm") || "{}"); } catch (e) {}
+const qs = new URLSearchParams(location.search);
+TRACK.forEach(k => { if (qs.get(k)) tracking[k] = qs.get(k); });
+try { sessionStorage.setItem("znt_utm", JSON.stringify(tracking)); } catch (e) {}
+
+// ===== Painel do topo: semana enchendo =====
+const DAYS = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+const DAYL = ["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+const FILL = [8,9,9,10,11,12,10]; // promessa: semana inteira com movimento
+const NAMES = ["Hidro","Hidro","Sauna","Piscina","Luxo","Luxo","Standard","Standard","Standard","Standard","Master","Master"];
+$("#suites").innerHTML = NAMES.map((n,i)=>`<div class="st"><small>${String(i+1).padStart(2,"0")} · ${n}</small><b>Livre</b></div>`).join("");
+$("#week").innerHTML = DAYS.map(d=>`<span>${d}</span>`).join("");
+const cells = [...document.querySelectorAll(".st")], wk = [...document.querySelectorAll("#week span")];
+const order = [3,7,0,10,5,8,1,11,4,9,2,6];
+let day = 0;
+function showDay(d){
+  const n = FILL[d];
+  cells.forEach((c,i)=>{ const on = order.indexOf(i) < n; c.classList.toggle("on",on); c.querySelector("b").textContent = on ? "Ocupada" : "Livre"; });
+  wk.forEach((w,i)=>w.classList.toggle("cur",i===d));
+  $("#dayLbl").textContent = DAYL[d] + (d<4 ? " · 15h" : " · 22h");
+  const p = Math.round(n/12*100);
+  $("#occBar").style.width = p+"%"; $("#occPct").textContent = p+"%";
+}
+showDay(reduce ? 1 : 0);
+if (!reduce) setInterval(()=>{ day = (day+1)%7; showDay(day); }, 1800);
+
+// ===== Semana típica (dor) =====
+const TYP = [22,25,28,34,88,96,55];
+$("#occ").innerHTML = TYP.map((v,i)=>`<div class="${v>80?"full":""}"><small>${v}%</small><i style="height:${v*1.5}px"></i><b>${DAYS[i]}</b></div>`).join("");
+
+// ===== Botão fixo no celular =====
+const heroBtn = document.querySelector(".hero .btn");
+new IntersectionObserver(([e])=>$("#sticky").classList.toggle("show",!e.isIntersecting && e.boundingClientRect.top<0)).observe(heroBtn);
+
+// ===== Formulário em etapas =====
+const UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
+$("#f-uf").innerHTML = `<option value="">UF</option>` + UFS.map(u=>`<option>${u}</option>`).join("");
+const ov = $("#ov"), steps = [...document.querySelectorAll(".step")];
+const data = {funcao:"",ja_anunciou:"",cidade:"",uf:"",instagram:"",nome:"",telefone:""};
+let cur = 1;
+
+function go(n){
+  cur = n;
+  steps.forEach(s=>s.classList.toggle("on", +s.dataset.s===n));
+  $("#prog i").style.width = Math.min(n,5)/5*100 + "%";
+  $("#prog").style.visibility = n===6 ? "hidden" : "visible";
+  $("#back").style.visibility = n>1 && n<6 ? "visible" : "hidden";
+  const f = steps[n-1].querySelector(".opt.sel, .opt, input");
+  if (f && n>2) setTimeout(()=>f.focus(), 60);
+}
+function open(){ ov.classList.add("open"); document.body.style.overflow="hidden"; if (cur===6) return; go(cur); }
+function close(){ ov.classList.remove("open"); document.body.style.overflow=""; }
+document.querySelectorAll(".js-open").forEach(b=>b.addEventListener("click",open));
+$("#x").addEventListener("click",close);
+$("#back").addEventListener("click",()=>go(Math.max(1,cur-1)));
+ov.addEventListener("click",e=>{ if (e.target===ov) close(); });
+document.addEventListener("keydown",e=>{ if (e.key==="Escape" && ov.classList.contains("open")) close(); });
+
+document.querySelectorAll(".opts").forEach(g=>g.addEventListener("click",e=>{
+  const b = e.target.closest(".opt"); if (!b) return;
+  g.querySelectorAll(".opt").forEach(o=>o.classList.toggle("sel",o===b));
+  data[g.dataset.name] = b.textContent.trim();
+  setTimeout(()=>go(cur+1), 220);
+}));
+
+const digits = s => (s||"").replace(/\D/g,"");
+function maskPhone(v){
+  const d = digits(v).slice(0,11);
+  if (d.length<=2) return d.length ? "("+d : "";
+  if (d.length<=6) return `(${d.slice(0,2)}) ${d.slice(2)}`;
+  if (d.length<=10) return `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;
+  return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+}
+$("#f-tel").addEventListener("input",e=>{ e.target.value = maskPhone(e.target.value); });
+
+function cleanIg(v){
+  v = (v||"").trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,"").replace(/[?#].*$/,"").replace(/\/+$/,"").replace(/^@+/,"").replace(/\s+/g,"");
+  return v.toLowerCase();
+}
+
+const nexts = document.querySelectorAll(".next");
+nexts[0].addEventListener("click",()=>{
+  const c = $("#f-cidade").value.trim(), u = $("#f-uf").value;
+  if (c.length<2){ $("#e3").textContent="Digite a cidade do motel."; $("#f-cidade").focus(); return; }
+  if (!u){ $("#e3").textContent="Escolha o estado."; $("#f-uf").focus(); return; }
+  $("#e3").textContent=""; data.cidade=c; data.uf=u; go(4);
+});
+nexts[1].addEventListener("click",()=>{
+  const ig = cleanIg($("#f-ig").value);
+  if (!/^[a-z0-9._]{2,30}$/.test(ig)){ $("#e4").textContent="Digite o @ do motel ou toque em \"não tem Instagram\"."; $("#f-ig").focus(); return; }
+  $("#e4").textContent=""; $("#f-ig").value=ig; data.instagram="@"+ig; go(5);
+});
+$("#noIg").addEventListener("click",()=>{ data.instagram="Não tem"; $("#e4").textContent=""; go(5); });
+document.querySelectorAll(".step input").forEach(i=>i.addEventListener("keydown",e=>{
+  if (e.key==="Enter" && cur<5){ e.preventDefault(); steps[cur-1].querySelector(".next").click(); }
+}));
+
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const nome = $("#f-nome").value.trim(), tel = digits($("#f-tel").value);
+  if (nome.length<2){ $("#e5").textContent="Digite seu nome."; $("#f-nome").focus(); return; }
+  if (tel.length<10){ $("#e5").textContent="Digite um WhatsApp válido com DDD."; $("#f-tel").focus(); return; }
+  $("#e5").textContent="";
+  data.nome = nome; data.telefone = maskPhone(tel);
+  const code = (tracking.utm_content||"").toLowerCase().match(/m[1-5]/);
+  const payload = Object.assign({}, data, {criativo: code ? code[0]+" · "+CRIATIVOS[code[0]] : "", pagina: location.pathname}, tracking);
+  const eventId = "lead_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+
+  // Pixel/GTM: o Lead dispara aqui, no envio (não ao recarregar o obrigado)
+  window.dataLayer.push({event:"lead_diagnostico", event_id:eventId, lead_funcao:data.funcao, lead_ja_anunciou:data.ja_anunciou,
+    user_data:{phone_number:"+55"+tel, address:{first_name:nome, city:data.cidade, region:data.uf}}});
+  if (LEADS_ENDPOINT && navigator.sendBeacon) navigator.sendBeacon(LEADS_ENDPOINT, JSON.stringify(payload));
+
+  $("#tTitle").textContent = `Pronto, ${nome.split(" ")[0]}! Recebemos seus dados.`;
+  go(6);
+});
+}
+</script>
+</body>
+</html>

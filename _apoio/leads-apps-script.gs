@@ -118,6 +118,7 @@ function aba() {
 
 // Rode uma vez pelo editor (Executar > configurar)
 function configurar() {
+  SpreadsheetApp.getActiveSpreadsheet().setSpreadsheetTimeZone('America/Sao_Paulo'); // horário de Brasília
   const sheet = aba();
   sheet.setName(ABA);
   sheet.getRange(1, 1, 1, CABECALHO.length).setValues([CABECALHO])

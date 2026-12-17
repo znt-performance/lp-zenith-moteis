@@ -11,13 +11,14 @@
 // 4. Copie a URL que termina em /exec e cole em LEADS_ENDPOINT no index.html.
 // 5. Abra a URL /exec no navegador: deve aparecer "Endpoint de leads funcionando".
 // Ao alterar este código depois: Implantar > Gerenciar implantações > Editar > Nova versão.
+// Colunas novas (ex.: Faturamento) são criadas sozinhas no cabeçalho, na posição certa.
 
 const ABA = 'Leads';
 const HORAS_SEM_DUPLICAR = 24;   // mesmo WhatsApp dentro desse prazo não vira linha nova
 const N8N_WEBHOOK = '';          // opcional (depois): URL do webhook do n8n que avisa o comercial
 
 const CABECALHO = [
-  'Data e hora', 'Nome', 'Função', 'WhatsApp', 'Instagram', 'Cidade', 'UF', 'Já anunciou',
+  'Data e hora', 'Nome', 'Função', 'WhatsApp', 'Instagram', 'Cidade', 'UF', 'Já anunciou', 'Faturamento',
   'Criativo', 'Plataforma', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
   'fbclid', 'gclid', 'Página', 'Status', 'Responsável', 'Observações'
 ];
@@ -58,28 +59,33 @@ function gravarLead(d) {
   const m = String(d.utm_content || '').toLowerCase().match(/m[1-5]/);
   const criativo = m ? CRIATIVOS[m[0]] : '';
 
-  sheet.appendRow([
-    new Date(),
-    limpa(d.nome, 80),
-    limpa(d.funcao, 40),
-    tel,
-    limpa(d.instagram, 40),
-    limpa(d.cidade, 60),
-    limpa(d.uf, 2),
-    limpa(d.ja_anunciou, 5),
-    criativo,
-    plataforma,
-    limpa(d.utm_source, 100),
-    limpa(d.utm_medium, 100),
-    limpa(d.utm_campaign, 200),
-    limpa(d.utm_content, 200),
-    limpa(d.utm_term, 200),
-    limpa(d.fbclid, 300),
-    limpa(d.gclid, 300),
-    limpa(d.pagina, 100),
-    'Novo', '', ''
-  ]);
-  sheet.getRange(sheet.getLastRow(), 1).setNumberFormat('dd/MM/yyyy HH:mm');
+  const valores = {
+    'Data e hora': new Date(),
+    'Nome': limpa(d.nome, 80),
+    'Função': limpa(d.funcao, 40),
+    'WhatsApp': tel,
+    'Instagram': limpa(d.instagram, 40),
+    'Cidade': limpa(d.cidade, 60),
+    'UF': limpa(d.uf, 2),
+    'Já anunciou': limpa(d.ja_anunciou, 5),
+    'Faturamento': limpa(d.faturamento, 40),
+    'Criativo': criativo,
+    'Plataforma': plataforma,
+    'utm_source': limpa(d.utm_source, 100),
+    'utm_medium': limpa(d.utm_medium, 100),
+    'utm_campaign': limpa(d.utm_campaign, 200),
+    'utm_content': limpa(d.utm_content, 200),
+    'utm_term': limpa(d.utm_term, 200),
+    'fbclid': limpa(d.fbclid, 300),
+    'gclid': limpa(d.gclid, 300),
+    'Página': limpa(d.pagina, 100),
+    'Status': 'Novo'
+  };
+  // Grava pelo nome da coluna: a ordem das colunas na planilha pode mudar sem desalinhar nada
+  const cab = cabecalhoAtual(sheet);
+  sheet.appendRow(cab.map(h => h in valores ? valores[h] : ''));
+  const colData = cab.indexOf('Data e hora') + 1;
+  if (colData) sheet.getRange(sheet.getLastRow(), colData).setNumberFormat('dd/MM/yyyy HH:mm');
   return 'ok';
 }
 
@@ -93,12 +99,16 @@ function limpa(v, max) {
 function jaRegistrado(sheet, telefone) {
   const ultima = sheet.getLastRow();
   if (ultima < 2) return false;
+  const cab = cabecalhoAtual(sheet);
+  const cData = cab.indexOf('Data e hora'), cTel = cab.indexOf('WhatsApp');
+  if (cData < 0 || cTel < 0) return false;
   const inicio = Math.max(2, ultima - 300);
-  const linhas = sheet.getRange(inicio, 1, ultima - inicio + 1, 4).getValues();
+  const linhas = sheet.getRange(inicio, 1, ultima - inicio + 1, cab.length).getValues()
+    .map(r => [r[cData], r[cTel]]);
   const limite = Date.now() - HORAS_SEM_DUPLICAR * 3600 * 1000;
   const alvo = String(telefone).replace(/\D/g, '');
   return linhas.some(r => r[0] instanceof Date && r[0].getTime() > limite &&
-    String(r[3]).replace(/\D/g, '') === alvo);
+    String(r[1]).replace(/\D/g, '') === alvo);
 }
 
 function avisarN8n(d) {
@@ -111,6 +121,25 @@ function avisarN8n(d) {
   } catch (e) { /* aviso falhou, lead já está salvo */ }
 }
 
+// Lê o cabeçalho e cria as colunas que faltarem (ex.: "Faturamento"), na posição certa
+function cabecalhoAtual(sheet) {
+  const lastCol = Math.max(sheet.getLastColumn(), 1);
+  let cab = sheet.getRange(1, 1, 1, lastCol).getValues()[0].map(String);
+  if (cab.every(h => !h)) {
+    sheet.getRange(1, 1, 1, CABECALHO.length).setValues([CABECALHO]);
+    return CABECALHO.slice();
+  }
+  CABECALHO.forEach((h, i) => {
+    if (cab.indexOf(h) >= 0) return;
+    const anterior = i > 0 ? cab.indexOf(CABECALHO[i - 1]) : -1;
+    if (anterior >= 0) sheet.insertColumnAfter(anterior + 1); else sheet.insertColumnBefore(1);
+    const pos = anterior + 2;
+    sheet.getRange(1, pos).setValue(h).setFontWeight('bold').setBackground('#18161f').setFontColor('#ffffff');
+    cab.splice(pos - 1, 0, h);
+  });
+  return cab;
+}
+
 function aba() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   return ss.getSheetByName(ABA) || ss.getSheets()[0];
@@ -121,13 +150,13 @@ function configurar() {
   SpreadsheetApp.getActiveSpreadsheet().setSpreadsheetTimeZone('America/Sao_Paulo'); // horário de Brasília
   const sheet = aba();
   sheet.setName(ABA);
-  sheet.getRange(1, 1, 1, CABECALHO.length).setValues([CABECALHO])
-    .setFontWeight('bold').setBackground('#18161f').setFontColor('#ffffff');
+  const cab = cabecalhoAtual(sheet);
+  sheet.getRange(1, 1, 1, cab.length).setFontWeight('bold').setBackground('#18161f').setFontColor('#ffffff');
   sheet.setFrozenRows(1);
   sheet.setFrozenColumns(2);
   const regra = SpreadsheetApp.newDataValidation().requireValueInList(STATUS, true).setAllowInvalid(false).build();
-  sheet.getRange(2, 19, sheet.getMaxRows() - 1, 1).setDataValidation(regra);
-  sheet.autoResizeColumns(1, CABECALHO.length);
+  sheet.getRange(2, cab.indexOf('Status') + 1, sheet.getMaxRows() - 1, 1).setDataValidation(regra);
+  sheet.autoResizeColumns(1, cab.length);
   Logger.log('Planilha configurada.');
 }
 
@@ -135,7 +164,7 @@ function configurar() {
 function testar() {
   Logger.log(gravarLead({
     nome: 'Teste', funcao: 'Proprietário(a)', telefone: '(17) 90000-0000', instagram: '@motelteste',
-    cidade: 'Cedral', uf: 'SP', ja_anunciou: 'Não', pagina: '/teste',
+    cidade: 'Cedral', uf: 'SP', ja_anunciou: 'Não', faturamento: 'De R$ 50 mil a R$ 100 mil', pagina: '/teste',
     utm_source: 'facebook', utm_medium: 'paid', utm_campaign: 'teste', utm_content: 'm1'
   }));
 }

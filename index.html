@@ -306,6 +306,20 @@ input,select{width:100%;height:54px;padding:0 14px;border:1px solid #3a3644;bord
     </div>
 
     <div class="step" data-s="3">
+      <h3>Qual é o faturamento mensal aproximado do motel?</h3>
+      <p class="hint">Só para entendermos o tamanho do motel. Fica entre nós.</p>
+      <div class="opts" data-name="faturamento">
+        <button type="button" class="opt">Até R$ 20 mil</button>
+        <button type="button" class="opt">De R$ 20 mil a R$ 50 mil</button>
+        <button type="button" class="opt">De R$ 50 mil a R$ 100 mil</button>
+        <button type="button" class="opt">De R$ 100 mil a R$ 200 mil</button>
+        <button type="button" class="opt">De R$ 200 mil a R$ 500 mil</button>
+        <button type="button" class="opt">Acima de R$ 500 mil</button>
+        <button type="button" class="opt">Prefiro não informar</button>
+      </div>
+    </div>
+
+    <div class="step" data-s="4">
       <h3>Em qual cidade fica o motel?</h3>
       <p class="hint">Assim olhamos a procura por motel na sua região.</p>
       <div class="row field">
@@ -316,7 +330,7 @@ input,select{width:100%;height:54px;padding:0 14px;border:1px solid #3a3644;bord
       <button type="button" class="btn next">Continuar</button>
     </div>
 
-    <div class="step" data-s="4">
+    <div class="step" data-s="5">
       <h3>Qual é o @ do Instagram do motel?</h3>
       <p class="hint">Pode colar o link do perfil, a gente ajusta.</p>
       <div class="field at"><span>@</span><input id="f-ig" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="nomedomotel" aria-label="Instagram do motel"></div>
@@ -325,7 +339,7 @@ input,select{width:100%;height:54px;padding:0 14px;border:1px solid #3a3644;bord
       <div style="text-align:center"><button type="button" class="link" id="noIg">O motel não tem Instagram</button></div>
     </div>
 
-    <div class="step" data-s="5">
+    <div class="step" data-s="6">
       <h3>Para quem enviamos o diagnóstico?</h3>
       <p class="hint">Um especialista vai te chamar no WhatsApp.</p>
       <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" autocomplete="name" placeholder="Seu nome"></div>
@@ -389,16 +403,16 @@ new IntersectionObserver(([e])=>$("#sticky").classList.toggle("show",!e.isInters
 const UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
 $("#f-uf").innerHTML = `<option value="">UF</option>` + UFS.map(u=>`<option>${u}</option>`).join("");
 const ov = $("#ov"), steps = [...document.querySelectorAll(".step")];
-const data = {funcao:"",ja_anunciou:"",cidade:"",uf:"",instagram:"",nome:"",telefone:""};
+const data = {funcao:"",ja_anunciou:"",faturamento:"",cidade:"",uf:"",instagram:"",nome:"",telefone:""};
 let cur = 1;
 
 function go(n){
   cur = n;
   steps.forEach(s=>s.classList.toggle("on", +s.dataset.s===n));
-  $("#prog i").style.width = Math.min(n,5)/5*100 + "%";
+  $("#prog i").style.width = Math.min(n,6)/6*100 + "%";
   $("#back").style.visibility = n>1 ? "visible" : "hidden";
   const f = steps[n-1].querySelector(".opt.sel, .opt, input");
-  if (f && n>2) setTimeout(()=>f.focus(), 60);
+  if (f && n>3) setTimeout(()=>f.focus(), 60);
 }
 function open(){ ov.classList.add("open"); document.body.style.overflow="hidden"; go(cur); }
 function close(){ ov.classList.remove("open"); document.body.style.overflow=""; }
@@ -435,16 +449,16 @@ nexts[0].addEventListener("click",()=>{
   const c = $("#f-cidade").value.trim(), u = $("#f-uf").value;
   if (c.length<2){ $("#e3").textContent="Digite a cidade do motel."; $("#f-cidade").focus(); return; }
   if (!u){ $("#e3").textContent="Escolha o estado."; $("#f-uf").focus(); return; }
-  $("#e3").textContent=""; data.cidade=c; data.uf=u; go(4);
+  $("#e3").textContent=""; data.cidade=c; data.uf=u; go(5);
 });
 nexts[1].addEventListener("click",()=>{
   const ig = cleanIg($("#f-ig").value);
   if (!/^[a-z0-9._]{2,30}$/.test(ig)){ $("#e4").textContent="Digite o @ do motel ou toque em \"não tem Instagram\"."; $("#f-ig").focus(); return; }
-  $("#e4").textContent=""; $("#f-ig").value=ig; data.instagram="@"+ig; go(5);
+  $("#e4").textContent=""; $("#f-ig").value=ig; data.instagram="@"+ig; go(6);
 });
-$("#noIg").addEventListener("click",()=>{ data.instagram="Não tem"; $("#e4").textContent=""; go(5); });
+$("#noIg").addEventListener("click",()=>{ data.instagram="Não tem"; $("#e4").textContent=""; go(6); });
 document.querySelectorAll(".step input").forEach(i=>i.addEventListener("keydown",e=>{
-  if (e.key==="Enter" && cur<5){ e.preventDefault(); steps[cur-1].querySelector(".next").click(); }
+  if (e.key==="Enter" && cur<6){ e.preventDefault(); steps[cur-1].querySelector(".next").click(); }
 }));
 
 $("#form").addEventListener("submit",e=>{
@@ -464,7 +478,7 @@ $("#form").addEventListener("submit",e=>{
   // Pixel/GTM: o Lead dispara na página de obrigado, só uma vez por envio
   // (o obrigado lê este registro, dispara o evento e apaga; recarregar ou abrir direto não conta lead)
   try { sessionStorage.setItem("znt_lead_pendente", JSON.stringify({event_id:eventId, nome:nome, tel:tel,
-    funcao:data.funcao, ja_anunciou:data.ja_anunciou, cidade:data.cidade, uf:data.uf, criativo:payload.criativo})); } catch (err) {}
+    funcao:data.funcao, ja_anunciou:data.ja_anunciou, faturamento:data.faturamento, cidade:data.cidade, uf:data.uf, criativo:payload.criativo})); } catch (err) {}
 
   const btn = $("#form button[type=submit]"); btn.disabled = true; btn.textContent = "Enviando...";
   location.href = "obrigado/";

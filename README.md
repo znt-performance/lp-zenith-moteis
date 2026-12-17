@@ -14,7 +14,7 @@ com formulário em etapas que grava o lead numa planilha Google via Apps Script.
 - GTM: `GTM-WFQ8DDDL`, no `<head>` do `index.html` e do `obrigado/index.html`.
 
 ## Fluxo do lead
-1. Botão → pop-up (função, já anunciou, cidade/UF, Instagram, nome + WhatsApp).
+1. Botão → pop-up (função, já anunciou, faturamento, cidade/UF, Instagram, nome + WhatsApp).
 2. No envio: `navigator.sendBeacon` para o Apps Script (grava na aba Leads, ignora o mesmo WhatsApp em 24h)
    e guarda um registro temporário na sessão → redireciona para `obrigado/`.
 3. Em `obrigado/`: lê o registro, faz `dataLayer.push({event: "lead_diagnostico", event_id, user_data})` e apaga o registro.

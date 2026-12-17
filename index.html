@@ -478,7 +478,7 @@ $("#form").addEventListener("submit",e=>{
   // Pixel/GTM: o Lead dispara na página de obrigado, só uma vez por envio
   // (o obrigado lê este registro, dispara o evento e apaga; recarregar ou abrir direto não conta lead)
   try { sessionStorage.setItem("znt_lead_pendente", JSON.stringify({event_id:eventId, nome:nome, tel:tel,
-    funcao:data.funcao, ja_anunciou:data.ja_anunciou, faturamento:data.faturamento, cidade:data.cidade, uf:data.uf, criativo:payload.criativo})); } catch (err) {}
+    funcao:data.funcao, ja_anunciou:data.ja_anunciou, faturamento:data.faturamento, instagram:data.instagram, cidade:data.cidade, uf:data.uf, criativo:payload.criativo})); } catch (err) {}
 
   const btn = $("#form button[type=submit]"); btn.disabled = true; btn.textContent = "Enviando...";
   location.href = "obrigado/";

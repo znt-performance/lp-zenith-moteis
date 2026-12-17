@@ -19,6 +19,8 @@ com formulário em etapas que grava o lead numa planilha Google via Apps Script.
    e guarda um registro temporário na sessão → redireciona para `obrigado/`.
 3. Em `obrigado/`: lê o registro, faz `dataLayer.push({event: "lead_diagnostico", event_id, user_data})` e apaga o registro.
    O GTM dispara o Lead do Pixel. Recarregar ou abrir `/obrigado/` direto não conta lead.
+4. Em `obrigado/` há um botão para o WhatsApp do comercial (+55 17 99165-8156) com mensagem pronta
+   (nome, @ do motel, cidade/UF). O clique gera `dataLayer` `clique_whatsapp_obrigado`.
 
 UTMs (`utm_*`), `fbclid` e `gclid` vão para a planilha; `utm_content` m1–m5 vira a coluna "Criativo".
 Para conversão por URL no Meta/Google, também dá para usar a visita a `/obrigado/`.
